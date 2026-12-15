@@ -100,7 +100,39 @@
 @media(max-width:900px){#dw .nav .hide{display:none}#dw .brief .wrap{grid-template-columns:1fr;gap:23px}}
 @media(max-width:550px){#dw .brief .withpic{grid-template-columns:1fr}#dw .brief img{max-height:185px}#dw .brief .thumb{border:1px solid #e8ebef}#dw .nav .links{gap:12px;font-size:14px}}
 @media print{#dw .brief{padding:10px 0}#dw .brief article{break-inside:avoid;padding:6px 0}#dw .brief p,#dw #interests p{font-size:12px}#dw .brief h2,#dw .brief h3{font-size:16px}#dw .brief img{max-height:72px}}
-</style><section class="brief " id="interests"><div class="wrap"><h2>What I’m looking for</h2><div><p>I’d like to lead technical projects, automate workflows and put AI to practical use. I’m open to roles beyond the automotive industry.</p></div></div></section>
+</style><style>
+#dw #interests{scroll-margin-top:24px;padding-top:clamp(44px,6vw,80px);padding-bottom:66px}
+#dw #interests h2{margin-bottom:16px}
+#dw #interests .aim{max-width:810px;font-size:19px}
+#dw .focusgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:28px 0;align-items:start}
+#dw #interests details{border-radius:18px;background:#f3f5f8;overflow:hidden}
+#dw #interests summary{list-style:none;cursor:pointer}
+#dw #interests summary::-webkit-details-marker{display:none}
+#dw #interests summary:focus-visible{outline:3px solid #0659cf;outline-offset:-4px;border-radius:18px}
+#dw .mini{display:block;position:relative;overflow:hidden;aspect-ratio:16/9}
+#dw .mini img{position:absolute;top:0;left:0;width:400%;height:400%;max-width:none;transform-origin:top left}
+#dw .topic{display:flex;align-items:center;justify-content:space-between;min-height:84px;gap:6px;padding:13px 15px;font-size:18px;line-height:1.26;letter-spacing:-.03em;font-weight:600;hyphens:auto}
+#dw .topic:after{content:'+';color:#0659cf;font-weight:400;font-size:24px}
+#dw details[open] .topic:after{content:'−'}
+#dw #interests details[open]{background:#e8f1ff}
+#dw #interests details p{font-size:16px;margin:0;padding:0 16px 21px;color:#31415a}
+#dw #interests a{color:#0659cf}
+@media(min-width:851px) and (max-width:1149px){#dw .focusgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){#dw .focusgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#dw #interests{padding-bottom:44px}}
+@media(max-width:570px){#dw .focusgrid{grid-template-columns:1fr}#dw .topic{min-height:61px}#dw #interests .aim{font-size:17px}}
+@media print{#interests,.interest-nav{display:none!important}}
+</style><section id="interests" class="wrap" aria-labelledby="area-title"><div class="k">Career interests</div><h2 id="area-title">What I’d like to work on</h2><p class="aim">I’m looking for a role in technical project management or digitalisation. I especially enjoy working with engineering and operations teams to simplify recurring tasks. I’m open to opportunities beyond the automotive industry.</p><div class="focusgrid"><details><summary><span class="mini"><img loading="lazy" src="interest-0.webp" width="1600" height="900" alt=""></span><span class="topic">Technical project management</span></summary><p>I’d like to lead technical changes from the first requirement through release, bringing engineering, testing and production teams together.</p></details><details><summary><span class="mini"><img loading="lazy" src="interest-1.webp" width="1600" height="900" alt=""></span><span class="topic">Digitalisation & automation</span></summary><p>Why enter the same information twice? I want to work with the people who use a process every day to simplify tasks like turning measurements into quotes and invoices.</p></details><details><summary><span class="mini"><img loading="lazy" src="interest-2.webp" width="1600" height="900" alt=""></span><span class="topic">Applied AI</span></summary><p>I’m interested in AI that helps teams with specific tasks, such as an assistant that sorts incoming requests and drafts replies for review.</p></details><details><summary><span class="mini"><img loading="lazy" src="interest-3.webp" width="1600" height="900" alt=""></span><span class="topic">Software development</span></summary><p>Building my own CRM showed me how much I enjoy developing tools for everyday work. I’d like to build on that with Java applications, databases and APIs.</p></details><details><summary><span class="mini"><img loading="lazy" src="interest-4.webp" width="1600" height="900" alt=""></span><span class="topic">Data analysis & reporting</span></summary><p>I’d like to bring scattered Excel files together in Power BI reports so project teams can spot schedule delays and cost overruns early.</p></details><details><summary><span class="mini"><img loading="lazy" src="interest-5.webp" width="1600" height="900" alt=""></span><span class="topic">Industrial engineering & robotics</span></summary><p>My garden robot project sparked my interest in how sensors, motors and software work together. I’d like to explore that further by automating individual steps in manufacturing.</p></details><details><summary><span class="mini"><img loading="lazy" src="interest-6.webp" width="1600" height="900" alt=""></span><span class="topic">Vehicle integration</span></summary><p>I’d like to use my experience with vehicle control units and ZDC coding data to coordinate and release software versions for new model years.</p></details><details><summary><span class="mini"><img loading="lazy" src="interest-7.webp" width="1600" height="900" alt=""></span><span class="topic">Web development & SEO</span></summary><p>I’m drawn to web projects that also improve how a business works. For a local trades company, that might mean helping people find the right service in search and request an appointment online.</p></details></div><a href="#contact">Discuss a role with me →</a></section><script>
+for(const el of document.querySelectorAll('#interests details')){
+ const img=el.querySelector('img');
+ const play=()=>{
+ if(!img.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ img.getAnimations().forEach(x=>x.cancel());
+ img.animate(Array.from({length:17},(_,i)=>({transform:'translate('+(-25*(i%4))+'%,'+(-25*(Math.floor(i/4)%4))+'%)',easing:'steps(1,end)'})),{duration:1600});
+ };
+ el.addEventListener('toggle',()=>{if(el.open)play()});
+ el.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse')play()});
+}
+</script>
 <section class="brief soft" id="work"><div class="wrap"><h2>Experience</h2><div><article><div><small>Since February 2023</small><h3>CEDAS GmbH · Ingolstadt</h3><p>Powertrain project management, control unit integration and technical releases.</p></div></article><article><div><h3>Previous roles</h3><p>Controlling at WERTX, recruitment at DVAG and banking at HSBC.</p></div></article></div></div></section>
 <section class="brief " id="education"><div class="wrap"><h2>Education</h2><div><article><div><h3>Technische Hochschule Ingolstadt</h3><p>B.Eng. and M.Sc. in Industrial Engineering and Management. Currently pursuing an M.Eng. in Automotive Production Engineering.</p></div></article></div></div></section>
 <section class="brief soft" id="projects"><div class="wrap"><h2>Projects</h2><div><article><div><h3>Damith CRM</h3><p>A desktop application for customer records, quotes and invoices.</p></div></article><article><div><h3>Autonomous garden robot</h3><p>Drive controls for a weeding robot using Arduino and Raspberry Pi.</p></div></article><article class="withpic"><div><h3>Solar wheelchair for Shonaquip</h3><p>Our team designed a wheelchair with a solar canopy for rural South Africa.</p></div><a class="thumb" href="wheelchair.png"><img src="wheelchair.png" alt="Solar wheelchair for Shonaquip" loading="lazy"></a></article><article id="opcua" class="withpic"><div><h3>OPC UA Client · Android</h3><p>For my bachelor’s thesis, I built an app that reads machine data from a simulation server.</p></div><a class="thumb" href="opc.jpg"><img src="opc.jpg" alt="OPC UA Client · Android" loading="lazy"></a></article></div></div></section>
